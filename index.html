@@ -25,11 +25,13 @@
             --pastel-pink: #fff0f5;
             --pastel-blue: #f0f4ff;
             --pastel-yellow: #fffbeb;
+            --pastel-purple: #f3e8ff;
             
             --text-mint: #059669;
             --text-pink: #e11d48;
             --text-blue: #4f46e5;
             --text-yellow: #d97706;
+            --text-purple: #7e22ce;
         }
 
         * {
@@ -49,33 +51,19 @@
             overflow-x: hidden;
         }
 
-        /* =========================================
-           BACKGROUND EMOJI LUCU
-           ========================================= */
+        /* Background Emoji & Blob */
         .emoji-bg {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -2;
-            pointer-events: none;
-            opacity: 0.15; 
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-            gap: 10px;
-            padding: 1rem;
-            font-size: 3rem;
-            align-content: space-around;
-            justify-items: center;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2; pointer-events: none; opacity: 0.15; 
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px; padding: 1rem; font-size: 3rem;
+            align-content: space-around; justify-items: center;
             transform: rotate(-5deg) scale(1.1); 
         }
 
-        /* Blob Abstrak */
         .blob {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(70px);
-            z-index: -1;
-            opacity: 0.6;
-            animation: float 8s infinite ease-in-out alternate;
+            position: fixed; border-radius: 50%; filter: blur(70px);
+            z-index: -1; opacity: 0.6; animation: float 8s infinite ease-in-out alternate;
             pointer-events: none;
         }
         .blob-1 { width: 300px; height: 300px; background: var(--pastel-pink); top: -50px; left: -50px; }
@@ -85,446 +73,256 @@
             0% { transform: translate(0, 0) scale(1); }
             100% { transform: translate(30px, 40px) scale(1.1); }
         }
-
         @keyframes bounce {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-5px); }
         }
 
-        /* Navigasi Atas */
+        /* Navbar */
         .navbar {
-            width: 100%;
-            padding: 1rem 5%;
+            width: 100%; padding: 1rem 5%;
             background-color: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(10px);
-            border-bottom: 2px dashed #e2e8f0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 10;
+            backdrop-filter: blur(10px); border-bottom: 2px dashed #e2e8f0;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 10;
         }
 
         .logo {
-            font-family: 'Quicksand', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            font-family: 'Quicksand', sans-serif; font-size: 1.5rem;
+            font-weight: 700; color: var(--text-main);
+            display: flex; align-items: center; gap: 8px;
         }
-
         .logo span { color: var(--text-pink); }
-        
-        .logo .bear {
-            display: inline-block;
-            animation: bounce 2s infinite ease-in-out;
-        }
+        .logo .bear { display: inline-block; animation: bounce 2s infinite ease-in-out; }
 
         /* Main Container */
         .main-container {
-            width: 100%;
-            flex: 1;
-            padding: 2rem 5%; 
-            display: flex;
-            flex-direction: column;
-            gap: 2.5rem; 
-            max-width: 1400px;
-            margin: 0 auto;
-            z-index: 1;
+            width: 100%; flex: 1; padding: 2rem 5%; 
+            display: flex; flex-direction: column; gap: 2.5rem; 
+            max-width: 1400px; margin: 0 auto; z-index: 1;
         }
 
         /* Ringkasan Cards */
         .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.2rem;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem;
         }
 
         .stat-card {
-            padding: 1.5rem;
-            border-radius: 24px; 
-            border: 2px solid transparent;
+            padding: 1.5rem; border-radius: 24px; border: 2px solid transparent;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s;
+            display: flex; flex-direction: column; gap: 0.2rem;
+            position: relative; overflow: hidden; transition: transform 0.3s;
         }
-
-        .stat-card:hover {
-            transform: translateY(-5px) rotate(1deg);
-        }
-
-        /* Emoji Besar Transparan di Belakang Teks (Desktop) */
+        .stat-card:hover { transform: translateY(-5px) rotate(1deg); }
         .stat-card::after {
-            content: '';
-            position: absolute;
-            right: -10px;
-            bottom: -15px;
-            font-size: 6rem; /* Ukuran default */
-            opacity: 0.2;
-            z-index: 0;
-            transform: rotate(-15deg);
-            pointer-events: none;
+            content: ''; position: absolute; right: -10px; bottom: -15px;
+            font-size: 6rem; opacity: 0.2; z-index: 0; transform: rotate(-15deg); pointer-events: none;
         }
-
-        /* Stiker Kecil di Pojok Kanan Atas */
         .stat-card .sticker {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            font-size: 1.2rem;
-            opacity: 0.8;
-            z-index: 1;
-            animation: bounce 3s infinite ease-in-out;
+            position: absolute; top: 15px; right: 15px; font-size: 1.2rem;
+            opacity: 0.8; z-index: 1; animation: bounce 3s infinite ease-in-out;
         }
 
+        /* Card Colors */
         .stat-card.income { background-color: var(--pastel-mint); border-color: #a7f3d0; }
         .stat-card.income::after { content: '🌱'; }
-        
         .stat-card.expense { background-color: var(--pastel-pink); border-color: #fecdd3; }
         .stat-card.expense::after { content: '🍩'; }
-
         .stat-card.savings { background-color: var(--pastel-blue); border-color: #bfdbfe; }
         .stat-card.savings::after { content: '🐷'; }
-
         .stat-card.emergency { background-color: var(--pastel-yellow); border-color: #fde68a; }
         .stat-card.emergency::after { content: '🛡️'; }
 
-        /* Ikon Bulat */
         .stat-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 0.5rem;
-            background-color: #ffffff; 
-            z-index: 1;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin-bottom: 0.4rem; background-color: #ffffff; z-index: 1; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
-        
+        .stat-icon svg { width: 14px; height: 14px; }
+
         .income .stat-icon { color: var(--text-mint); }
         .expense .stat-icon { color: var(--text-pink); }
         .savings .stat-icon { color: var(--text-blue); }
         .emergency .stat-icon { color: var(--text-yellow); }
 
         .stat-card h3 {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--text-main);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            z-index: 1;
+            font-size: 0.95rem; font-weight: 700; color: var(--text-main);
+            text-transform: uppercase; letter-spacing: 0.5px; z-index: 1; margin-bottom: 0.2rem;
         }
-
+        
         .stat-card .amount {
-            font-family: 'Quicksand', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-main);
-            z-index: 1;
+            font-family: 'Quicksand', sans-serif; 
+            font-size: clamp(1rem, 3.5vw, 1.6rem); 
+            font-weight: 700; color: var(--text-main); z-index: 1;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
+            letter-spacing: -0.5px; 
         }
 
-        /* =========================================
-           AREA FORM & RIWAYAT
-           ========================================= */
+        /* Area Form & Riwayat */
         .content-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 2rem; 
-            margin-top: 1rem; 
+            display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; margin-top: 1rem; 
         }
 
-        /* Panel Gaya Scrapbook / Cute */
         .panel {
-            background-color: #ffffff;
-            border-radius: 24px; 
-            border: 3px dashed #cbd5e1; 
+            background-color: #ffffff; border-radius: 24px; border: 3px dashed #cbd5e1; 
             box-shadow: 0 15px 30px -10px rgba(167, 139, 250, 0.15);
-            padding: 3rem 2rem 2rem 2rem; 
-            display: flex;
-            flex-direction: column;
-            position: relative;
+            padding: 3rem 2rem 2rem 2rem; display: flex; flex-direction: column; position: relative;
         }
 
-        /* Washi Tape di Atas Panel (Judul) */
         .panel::before {
-            content: 'Tambah Transaksi 📝';
-            position: absolute;
-            top: -16px;
-            left: 50%;
-            transform: translateX(-50%) rotate(-2deg);
-            background-color: #fbcfe8; 
-            color: #be185d;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 700;
-            font-size: 1rem; 
-            padding: 0.5rem 1.2rem; 
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            white-space: nowrap;
+            content: 'Tambah Transaksi 📝'; position: absolute; top: -16px; left: 50%;
+            transform: translateX(-50%) rotate(-2deg); background-color: #fbcfe8; 
+            color: #be185d; font-family: 'Quicksand', sans-serif; font-weight: 700;
+            font-size: 1rem; padding: 0.5rem 1.2rem; border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); white-space: nowrap;
         }
-
         .panel:nth-child(2)::before {
-            content: 'Riwayat Transaksi 🧾';
-            background-color: #bfdbfe; 
-            color: #1d4ed8;
+            content: 'Riwayat Transaksi 🧾'; background-color: #bfdbfe; color: #1d4ed8;
             transform: translateX(-50%) rotate(2deg); 
         }
 
         /* Form Input */
         .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem; 
-            margin-bottom: 1.5rem; 
+            display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 1.5rem; 
         }
-
         .form-group label {
-            font-family: 'Quicksand', sans-serif;
-            font-size: 0.95rem;
-            color: var(--text-main);
-            font-weight: 700;
-            padding-left: 0.5rem;
+            font-family: 'Quicksand', sans-serif; font-size: 0.95rem;
+            color: var(--text-main); font-weight: 700; padding-left: 0.5rem;
         }
-
-        .form-group input, 
-        .form-group select {
-            background-color: var(--bg-input);
-            border: 2px solid #e2e8f0;
-            color: var(--text-main);
-            padding: 0.9rem 1.2rem;
-            border-radius: 16px; 
-            outline: none;
-            font-size: 1rem;
-            font-weight: 600;
-            transition: all 0.2s;
+        .form-group input, .form-group select {
+            background-color: var(--bg-input); border: 2px solid #e2e8f0;
+            color: var(--text-main); padding: 0.9rem 1.2rem; border-radius: 16px; 
+            outline: none; font-size: 1rem; font-weight: 600; transition: all 0.2s;
         }
-
-        .form-group input:focus, 
-        .form-group select:focus {
-            background-color: #ffffff;
-            border-color: #f472b6; 
-            box-shadow: 0 0 0 4px var(--pastel-pink);
+        .form-group input:focus, .form-group select:focus {
+            background-color: #ffffff; border-color: #f472b6; box-shadow: 0 0 0 4px var(--pastel-pink);
         }
 
         /* Tombol Simpan Cute */
         .btn-submit {
-            background-color: #fbcfe8; 
-            color: #be185d; 
-            border: none;
-            padding: 0.8rem 1rem; 
-            border-radius: 12px; 
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 700;
-            font-size: 0.95rem; 
-            cursor: pointer;
-            transition: all 0.2s;
-            width: 100%;
-            margin-top: 1rem; 
-            box-shadow: 0 4px 0 #f472b6; 
-            transform: translateY(-2px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
+            background-color: #fbcfe8; color: #be185d; border: none;
+            padding: 0.8rem 1rem; border-radius: 12px; 
+            font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 0.95rem; 
+            cursor: pointer; transition: all 0.2s; width: 100%; margin-top: 1rem; 
+            box-shadow: 0 4px 0 #f472b6; transform: translateY(-2px);
+            display: flex; justify-content: center; align-items: center; gap: 8px;
         }
-
         .btn-submit:hover {
-            background-color: #f9a8d4;
-            transform: translateY(0);
-            box-shadow: 0 2px 0 #f472b6;
+            background-color: #f9a8d4; transform: translateY(0); box-shadow: 0 2px 0 #f472b6;
         }
-
         .btn-submit .sparkle { transition: transform 0.3s; }
         .btn-submit:hover .sparkle { transform: scale(1.3) rotate(15deg); }
 
         /* Riwayat Transaksi */
         .transaction-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem; 
+            list-style: none; display: flex; flex-direction: column; gap: 1rem; 
         }
-
         .transaction-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: #ffffff;
-            padding: 1.2rem; 
-            border-radius: 16px; 
-            border: 2px solid #f1f5f9;
-            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex; justify-content: space-between; align-items: center;
+            background-color: #ffffff; padding: 1.2rem; border-radius: 16px; 
+            border: 2px solid #f1f5f9; transition: transform 0.2s, box-shadow 0.2s;
         }
-
         .transaction-item:hover {
-            transform: translateX(3px);
-            border-color: #e2e8f0;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transform: translateX(3px); border-color: #e2e8f0; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
         }
+        .tx-info { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; min-width: 0; }
 
-        .tx-info {
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-            flex: 1;
+        /* Pengaturan Teks Kategori dan Keterangan */
+        .tx-category {
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.5px; display: flex; align-items: center; gap: 4px;
         }
+        .tx-category.income { color: var(--text-mint); }
+        .tx-category.expense { color: var(--text-pink); }
+        .tx-category.savings-in { color: var(--text-blue); }
+        .tx-category.savings-out { color: var(--text-purple); }
+        .tx-category.emergency-in { color: var(--text-yellow); }
+        .tx-category.emergency-out { color: var(--text-purple); }
 
         .tx-desc {
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--text-main);
-            word-break: break-word; 
+            font-weight: 700; font-size: 1rem; color: var(--text-main); word-break: break-word; 
         }
 
-        .tx-type {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            text-transform: capitalize;
-        }
-
-        .tx-actions {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            flex-shrink: 0; 
-        }
-
+        .tx-actions { display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
+        
         .tx-amount {
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 700;
-            font-size: 1rem;
-            padding: 0.5rem 0.8rem;
-            border-radius: 12px; 
+            font-family: 'Quicksand', sans-serif; 
+            font-weight: 700; 
+            font-size: clamp(0.8rem, 3.5vw, 1rem);
+            padding: 0.5rem 0.8rem; border-radius: 12px; 
             white-space: nowrap; 
         }
 
+        /* Warna Nominal */
         .tx-amount.positive { color: var(--text-mint); background-color: var(--pastel-mint); border: 1px solid #a7f3d0; }
         .tx-amount.negative { color: var(--text-pink); background-color: var(--pastel-pink); border: 1px solid #fecdd3; }
+        .tx-amount.neutral-in { color: var(--text-blue); background-color: var(--pastel-blue); border: 1px solid #bfdbfe; }
+        .tx-amount.neutral-out { color: var(--text-purple); background-color: var(--pastel-purple); border: 1px solid #e9d5ff; }
+        .tx-amount.warning-in { color: var(--text-yellow); background-color: var(--pastel-yellow); border: 1px solid #fde68a; }
 
         .btn-delete {
-            background: #fff1f2;
-            border: none;
-            color: #fda4af;
-            cursor: pointer;
-            padding: 0.5rem;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
+            background: #fff1f2; border: none; color: #fda4af; cursor: pointer;
+            padding: 0.5rem; border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
         }
-
-        .btn-delete:hover {
-            background-color: #fecdd3;
-            color: var(--text-pink);
-            transform: rotate(10deg) scale(1.1);
-        }
-
+        .btn-delete:hover { background-color: #fecdd3; color: var(--text-pink); transform: rotate(10deg) scale(1.1); }
         .btn-delete svg { width: 18px; height: 18px; }
 
         .btn-clear-all {
-            background-color: #fee2e2;
-            color: #b91c1c;
-            border: none;
-            padding: 1rem;
-            border-radius: 16px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            cursor: pointer;
-            margin-top: 2rem; 
-            width: 100%;
-            transition: all 0.2s;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
+            background-color: #fee2e2; color: #b91c1c; border: none;
+            padding: 1rem; border-radius: 16px; font-weight: 700; font-size: 0.95rem;
+            cursor: pointer; margin-top: 2rem; width: 100%; transition: all 0.2s;
+            display: flex; justify-content: center; align-items: center; gap: 8px;
         }
-
         .btn-clear-all:hover { background-color: #fecaca; }
 
         .empty-state {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 1rem;
-            padding: 3rem 1rem;
-            font-weight: 600;
-            background: #ffffff;
-            border-radius: 16px;
-            border: 2px dashed #e2e8f0;
-            word-wrap: break-word;
+            text-align: center; color: var(--text-muted); font-size: 1rem;
+            padding: 3rem 1rem; font-weight: 600; background: #ffffff;
+            border-radius: 16px; border: 2px dashed #e2e8f0; word-wrap: break-word;
         }
 
-        /* =========================================
-           MEDIA QUERIES (KHUSUS LAYAR HP / TABLET)
-           ========================================= */
+        /* Media Queries (HP) */
         @media (max-width: 900px) {
-            .content-grid {
-                grid-template-columns: 1fr; 
-            }
+            .content-grid { grid-template-columns: 1fr; }
         }
 
-        /* Penyesuaian untuk HP */
         @media (max-width: 600px) {
             .navbar { padding: 1rem 4%; }
             .main-container { padding: 1.5rem 4%; gap: 2rem; }
+            .summary-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
             
-            /* Ringkasan Cards di HP */
-            .summary-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
-            .stat-card { padding: 1rem; border-radius: 16px; gap: 0.2rem; }
-            .stat-card .amount { font-size: 1.1rem; }
-            .stat-card h3 { font-size: 0.7rem; }
+            .stat-card { padding: 0.8rem; border-radius: 16px; gap: 0.2rem; }
+            .stat-card .amount { font-size: clamp(0.8rem, 3.8vw, 1.2rem); }
+            .stat-card h3 { font-size: 0.8rem; }
             
-            /* EMOJI BACKGROUND DIPERKECIL DI HP */
             .stat-card::after {
-                font-size: 3.5rem; /* Ukuran emoji mengecil */
-                right: -5px;
-                bottom: -5px;
-                opacity: 0.15; /* Dibuat lebih transparan agar teks jelas */
+                font-size: 3.5rem; right: -5px; bottom: -5px; opacity: 0.15; 
             }
 
             .stat-card .sticker { font-size: 1rem; top: 10px; right: 10px; }
-            .stat-icon { width: 30px; height: 30px; margin-bottom: 0.3rem; }
-            .stat-icon svg { width: 16px; height: 16px; }
+            .stat-icon { width: 24px; height: 24px; margin-bottom: 0.2rem; }
+            .stat-icon svg { width: 12px; height: 12px; }
 
-            /* Panel Form & Riwayat di HP */
             .content-grid { margin-top: 1.5rem; }
             .panel { padding: 2.5rem 1.2rem 1.5rem 1.2rem; border-radius: 20px; }
             .panel::before { font-size: 0.95rem; padding: 0.4rem 1rem; top: -14px; }
 
-            /* Form Input di HP */
             .form-group { margin-bottom: 1.2rem; gap: 0.2rem; }
             .form-group label { font-size: 0.85rem; margin-bottom: 0.1rem; }
             .form-group input, .form-group select {
-                padding: 0.6rem 0.8rem; 
-                font-size: 0.9rem; 
-                border-radius: 12px; 
-                height: 42px; 
+                padding: 0.6rem 0.8rem; font-size: 0.9rem; border-radius: 12px; height: 42px; 
             }
 
-            /* Tombol Simpan di HP */
             .btn-submit {
-                padding: 0.7rem; 
-                font-size: 0.9rem;
-                border-radius: 12px;
-                box-shadow: 0 3px 0 #f472b6;
-                margin-top: 1rem; 
+                padding: 0.7rem; font-size: 0.9rem; border-radius: 12px;
+                box-shadow: 0 3px 0 #f472b6; margin-top: 1rem; 
             }
 
-            /* Riwayat di HP */
             .transaction-item { padding: 1rem; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
             .tx-actions { width: 100%; justify-content: space-between; margin-top: 0.5rem; }
             .tx-desc { font-size: 0.95rem; }
-            .tx-amount { font-size: 0.9rem; padding: 0.4rem 0.6rem; }
+            
+            .tx-amount { font-size: clamp(0.8rem, 3.5vw, 0.95rem); }
+            
             .empty-state { padding: 2rem 1rem; font-size: 0.9rem; }
             .btn-clear-all { margin-top: 1.5rem; padding: 0.8rem; }
         }
@@ -559,23 +357,23 @@
             <div class="stat-card income">
                 <div class="sticker">✨</div>
                 <div class="stat-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
                 </div>
-                <h3>Pemasukan</h3>
+                <h3>Saldo Tersedia</h3>
                 <div class="amount" id="total-income">Rp 0</div>
             </div>
             <div class="stat-card expense">
                 <div class="sticker">💸</div>
                 <div class="stat-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
                 </div>
-                <h3>Pengeluaran</h3>
+                <h3>Total Pengeluaran</h3>
                 <div class="amount" id="total-expense">Rp 0</div>
             </div>
             <div class="stat-card savings">
                 <div class="sticker">💎</div>
                 <div class="stat-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
                 </div>
                 <h3>Tabungan</h3>
                 <div class="amount" id="total-savings">Rp 0</div>
@@ -583,7 +381,7 @@
             <div class="stat-card emergency">
                 <div class="sticker">🚨</div>
                 <div class="stat-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                 </div>
                 <h3>Dana Darurat</h3>
                 <div class="amount" id="total-emergency">Rp 0</div>
@@ -601,8 +399,10 @@
                         <select id="type" required>
                             <option value="income">Pemasukan 🌱</option>
                             <option value="expense">Pengeluaran 🍩</option>
-                            <option value="savings">Tabungan 🐷</option>
-                            <option value="emergency">Dana Darurat 🛡️</option>
+                            <option value="savings-in">Isi Tabungan 🐷</option>
+                            <option value="savings-out">Pakai Tabungan 💸</option>
+                            <option value="emergency-in">Isi Dana Darurat 🛡️</option>
+                            <option value="emergency-out">Pakai Dana Darurat 🚨</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -664,7 +464,8 @@
 
             const updateUI = () => {
                 list.innerHTML = '';
-                let income = 0, expense = 0, savings = 0, emergency = 0;
+                let totalIncomeAsli = 0; 
+                let expense = 0, savings = 0, emergency = 0;
 
                 if (transactions.length === 0) {
                     list.innerHTML = '<li class="empty-state">Belum ada transaksi. Yuk mulai catat! 🌸</li>';
@@ -673,22 +474,36 @@
                     btnClearAll.style.display = 'flex'; 
                     
                     transactions.slice().reverse().forEach((tx) => {
-                        if (tx.type === 'income') income += tx.amount;
+                        // Logika Penghitungan Saldo Terpisah
+                        if (tx.type === 'income') totalIncomeAsli += tx.amount;
                         else if (tx.type === 'expense') expense += tx.amount;
-                        else if (tx.type === 'savings') savings += tx.amount;
-                        else if (tx.type === 'emergency') emergency += tx.amount;
+                        else if (tx.type === 'savings-in') savings += tx.amount;
+                        else if (tx.type === 'savings-out') savings -= tx.amount; 
+                        else if (tx.type === 'emergency-in') emergency += tx.amount;
+                        else if (tx.type === 'emergency-out') emergency -= tx.amount; 
 
                         const li = document.createElement('li');
                         li.className = `transaction-item`;
                         
-                        let prefix = tx.type === 'income' ? '+ ' : '- ';
-                        let amountClass = tx.type === 'income' ? 'positive' : 'negative';
-                        
+                        let prefix = '';
+                        let amountClass = '';
                         let typeEmoji = '';
-                        if(tx.type === 'income') typeEmoji = '🌱';
-                        else if(tx.type === 'expense') typeEmoji = '🍩';
-                        else if(tx.type === 'savings') typeEmoji = '🐷';
-                        else if(tx.type === 'emergency') typeEmoji = '🛡️';
+                        let typeLabel = '';
+                        let categoryClass = tx.type;
+
+                        if (tx.type === 'income') {
+                            prefix = '+ '; amountClass = 'positive'; typeEmoji = '🌱'; typeLabel = 'Pemasukan';
+                        } else if (tx.type === 'expense') {
+                            prefix = '- '; amountClass = 'negative'; typeEmoji = '🍩'; typeLabel = 'Pengeluaran';
+                        } else if (tx.type === 'savings-in') {
+                            prefix = '+ '; amountClass = 'neutral-in'; typeEmoji = '🐷'; typeLabel = 'Isi Tabungan';
+                        } else if (tx.type === 'savings-out') {
+                            prefix = '- '; amountClass = 'neutral-out'; typeEmoji = '💸'; typeLabel = 'Pakai Tabungan';
+                        } else if (tx.type === 'emergency-in') {
+                            prefix = '+ '; amountClass = 'warning-in'; typeEmoji = '🛡️'; typeLabel = 'Isi Dana Darurat';
+                        } else if (tx.type === 'emergency-out') {
+                            prefix = '- '; amountClass = 'neutral-out'; typeEmoji = '🚨'; typeLabel = 'Pakai Dana Darurat';
+                        }
 
                         const trashIcon = `
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -698,8 +513,8 @@
 
                         li.innerHTML = `
                             <div class="tx-info">
+                                <span class="tx-category ${categoryClass}">${typeEmoji} ${typeLabel}</span>
                                 <span class="tx-desc">${tx.description}</span>
-                                <span class="tx-type">${typeEmoji} ${tx.type}</span>
                             </div>
                             <div class="tx-actions">
                                 <div class="tx-amount ${amountClass}">
@@ -714,7 +529,10 @@
                     });
                 }
 
-                totalIncomeEl.textContent = formatRupiah(income);
+                // LOGIKA BARU: Saldo Tersedia HANYA dihitung dari Pemasukan - Pengeluaran
+                let saldoTersedia = totalIncomeAsli - expense;
+
+                totalIncomeEl.textContent = formatRupiah(saldoTersedia);
                 totalExpenseEl.textContent = formatRupiah(expense);
                 totalSavingsEl.textContent = formatRupiah(savings);
                 totalEmergencyEl.textContent = formatRupiah(emergency);
