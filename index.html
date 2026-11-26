@@ -242,6 +242,16 @@
             font-weight: 700; font-size: 1rem; color: var(--text-main); word-break: break-word; 
         }
 
+        /* TANGGAL TRANSAKSI */
+        .tx-date {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
         .tx-actions { display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
         
         .tx-amount {
@@ -462,6 +472,31 @@
                 localStorage.setItem('transactions', JSON.stringify(transactions));
             };
 
+            // ==========================================
+            // FUNGSI TANGGAL YANG SUDAH DIPERBAIKI
+            // ==========================================
+            const formatDate = (isoString) => {
+                // Jika data lama tidak punya tanggal, jadikan tanggal hari ini
+                if (!isoString) {
+                    isoString = new Date().toISOString();
+                }
+                
+                const date = new Date(isoString);
+                
+                // Pengecekan jika format tanggal benar-benar rusak
+                if (isNaN(date.getTime())) {
+                    return "Tanggal tidak tersedia";
+                }
+
+                return date.toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            };
+
             const updateUI = () => {
                 list.innerHTML = '';
                 let totalIncomeAsli = 0; 
@@ -515,6 +550,7 @@
                             <div class="tx-info">
                                 <span class="tx-category ${categoryClass}">${typeEmoji} ${typeLabel}</span>
                                 <span class="tx-desc">${tx.description}</span>
+                                <span class="tx-date">📅 ${formatDate(tx.date)}</span>
                             </div>
                             <div class="tx-actions">
                                 <div class="tx-amount ${amountClass}">
@@ -529,7 +565,7 @@
                     });
                 }
 
-                // LOGIKA BARU: Saldo Tersedia HANYA dihitung dari Pemasukan - Pengeluaran
+                // Saldo Tersedia HANYA dihitung dari Pemasukan - Pengeluaran
                 let saldoTersedia = totalIncomeAsli - expense;
 
                 totalIncomeEl.textContent = formatRupiah(saldoTersedia);
@@ -561,7 +597,8 @@
                     id: Date.now(),
                     type: typeInput.value,
                     description: descInput.value,
-                    amount: parseFloat(amountInput.value)
+                    amount: parseFloat(amountInput.value),
+                    date: new Date().toISOString() // <-- Menyimpan waktu saat ini
                 };
 
                 transactions.push(newTransaction);
